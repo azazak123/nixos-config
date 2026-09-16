@@ -124,7 +124,7 @@
     "duckstation": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-cfoA9ZzLN0i7i6REmmBXgXPW5IdD4NHFQGlhVZeHDVQ=",
+        "narHash": "sha256-x7EgQpyFRxT+1n/bq9Y2nnqFA3JsL9qkBUwwrL4BTC4=",
         "type": "file",
         "url": "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage"
       },

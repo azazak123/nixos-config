@@ -5,7 +5,7 @@
 
 appimageTools.wrapType2 {
   pname = "duckstation";
-  version = "latest";
+  version = "2026-09-12";
   inherit src;
   extraPkgs =
     pkgs:
