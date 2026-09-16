@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   services.nginx = {
     enable = true;
@@ -135,6 +140,14 @@
             proxy_set_header X-Forwarded-Proto $scheme;
           '';
         };
+      };
+      "firefly.local" = {
+        listen = [
+          {
+            addr = "0.0.0.0";
+            port = 8082;
+          }
+        ];
       };
     };
   };

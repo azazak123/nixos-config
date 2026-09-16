@@ -9,5 +9,6 @@
     ./tlp.nix
     ./acme.nix
     ./kavita.nix
+    ./firefly-iii.nix
   ];
 }
