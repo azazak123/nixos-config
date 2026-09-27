@@ -63,6 +63,7 @@
         ../programs/hyprland.nix
         ../programs/waybar.nix
         ../programs/fuzzel.nix
+        ../programs/mimeapps.nix
         ../services/dunst.nix
         ../services/gnome-authentication-agent.nix
         ../services/hyprland-per-window-layout.nix
