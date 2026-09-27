@@ -86,9 +86,11 @@
   (setq interprogram-cut-function 'wl-copy)
   (setq interprogram-paste-function 'wl-paste))
 
-;; Add Nix to PATH and exec-path
-(setenv "PATH" (concat "/run/current-system/sw/bin:" (getenv "PATH")))
-(add-to-list 'exec-path "/run/current-system/sw/bin")
+(dolist (dir '("/run/current-system/sw/bin" "/run/wrappers/bin"))
+  (when (file-directory-p dir)
+    (add-to-list 'exec-path dir)
+    (unless (string-match-p (regexp-quote dir) (or (getenv "PATH") ""))
+      (setenv "PATH" (concat dir ":" (getenv "PATH"))))))
 
 (when (eq system-type 'darwin)
   (setq mac-option-modifier 'meta)
