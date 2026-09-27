@@ -185,12 +185,26 @@
   (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter))
 
 (use-package eshell
+  :ensure nil
   :init
   (defun bedrock/setup-eshell ()
     ;; Something funny is going on with how Eshell sets up its keymaps; this is
     ;; a work-around to make C-r bound in the keymap
     (keymap-set eshell-mode-map "C-r" 'consult-history))
-  :hook ((eshell-mode . bedrock/setup-eshell)))
+  :hook ((eshell-mode . bedrock/setup-eshell))
+  :config
+  (dolist (dir '("/run/current-system/sw/bin" "/run/wrappers/bin"))
+    (when (file-directory-p dir)
+      (add-to-list 'exec-path dir)
+      (unless (string-match-p (regexp-quote dir) (or (getenv "PATH") ""))
+        (setenv "PATH" (concat dir ":" (getenv "PATH"))))))
+  (with-no-warnings
+    (when (boundp 'eshell-path-env)
+      (setq eshell-path-env (getenv "PATH"))))
+  (require 'em-term)
+  (dolist (cmd '("sudo" "sudoedit" "nixos-rebuild" "nix" "ssh" "passwd"))
+    (add-to-list 'eshell-visual-commands cmd))
+  )
 
 ;; Eat: Emulate A Terminal
 (use-package eat
@@ -377,6 +391,7 @@
         tramp-verbose 2)
 
   (add-to-list 'tramp-remote-path 'tramp-own-remote-path)
+  (add-to-list 'tramp-remote-path "/run/wrappers/bin")
 
   ;; Async processes for LSP and Magit
   (connection-local-set-profile-variables
@@ -451,3 +466,13 @@
   :config
   ;; (setq kkp-alt-modifier 'alt)
   )
+
+(use-package nerd-icons-dired
+  :hook
+  (dired-mode . nerd-icons-dired-mode))
+
+(use-package diredfl
+  :hook (dired-mode . diredfl-mode))
+
+(setq dired-listing-switches "-alh")
+(setq dired-kill-when-opening-new-dired-buffer t)
