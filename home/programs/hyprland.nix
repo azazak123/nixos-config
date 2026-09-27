@@ -34,7 +34,7 @@ in
       input = {
         kb_layout = "us,ua";
         kb_variant = if myLayout == "colemak" then "colemak," else ",";
-        kb_options = "grp:menu_toggle";
+        kb_options = "grp:ctrl_space_toggle";
       };
 
       general = {

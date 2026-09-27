@@ -32,7 +32,7 @@ in
     input * {
         xkb_layout "us,ua"
         xkb_variant "${variant}"
-        xkb_options "grp:menu_toggle"
+        xkb_options "grp:ctrl_space_toggle"
     }
 
     floating_modifier $mod normal

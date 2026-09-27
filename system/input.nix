@@ -18,7 +18,7 @@
   services.xserver.xkb = {
     layout = "us,ua";
     variant = "colemak,";
-    options = "grp:menu_toggle";
+    options = "grp:ctrl_space_toggle";
   };
 
   console = {
