@@ -1,4 +1,4 @@
-{ pkgs, lib, inputs, config, currentSystem, ... }:
+{ pkgs, lib, inputs, config, currentSystem ? "x86_64-linux", ... }:
 
 
 {
@@ -12,15 +12,14 @@
     nixPath = lib.mapAttrsToList (key: value: "${key}=${value.to.path}") config.nix.registry;
 
     settings = {
+      auto-optimise-store = true;
+      trusted-public-keys = [ "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=" ];
+      trusted-substituters = [ "https://devenv.cachix.org" ];
       experimental-features = [
         "nix-command"
         "flakes"
       ];
-      auto-optimise-store = true;
-      trusted-public-keys = [ "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=" ];
-      trusted-substituters = [ "https://devenv.cachix.org" ];
     };
-
 
     # Enable auto garbage collecting
     gc = {

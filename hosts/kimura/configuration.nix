@@ -1,10 +1,9 @@
 { pkgs, inputs, ... }: {
 
   imports = [
-    #  ../../system/nix.nix
+    ../../system/nix.nix
     ../../home/users/azazak123.nix
     ../../system/style.nix
-
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -17,9 +16,6 @@
       pkgs.ripgrep
       pkgs.helix
     ];
-
-  # Necessary for using flakes on this system.
-  nix.settings.experimental-features = "nix-command flakes";
 
   # Enable alternative shell support in nix-darwin.
   programs.fish.enable = true;
@@ -157,6 +153,7 @@
       "orcaslicer"
       "steam"
       "heroic"
+      "openmtp"
     ];
   };
 
