@@ -3,8 +3,8 @@
 {
 
   services.emacs = {
-    enable = currentSystem == "x86_64-linux";
-    startWithUserSession = "graphical";
+    enable = true;
+    startWithUserSession = true;
   };
 
   stylix.targets.emacs.enable = false;
