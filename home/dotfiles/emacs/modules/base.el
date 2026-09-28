@@ -412,6 +412,13 @@
    '(:application tramp :protocol "scp")
    'remote-direct-async-process)
 
+  ;; Eat terminal remote fallback (must be defined before use,
+  ;; otherwise: "No such connection profile 'remote-eat-shell-profile'")
+  (connection-local-set-profile-variables
+   'remote-eat-shell-profile
+   '((explicit-shell-file-name . "/bin/bash")
+     (eat-shell . "/bin/bash")))
+
   (connection-local-set-profiles
    '(:application tramp)
    'remote-eat-shell-profile)
@@ -419,16 +426,6 @@
   ;; Fixes for Magit and SSH compilation
   (with-eval-after-load 'compile
     (remove-hook 'compilation-mode-hook #'tramp-compile-disable-ssh-controlmaster-options))
-
-  (defun memoize-remote (key cache orig-fn &rest args)
-    "Memoize a value if the key is a remote path."
-    (if (and key (file-remote-p key))
-        (if-let ((current (assoc key (symbol-value cache))))
-            (cdr current)
-          (let ((current (apply orig-fn args)))
-            (set cache (cons (cons key current) (symbol-value cache)))
-            current))
-      (apply orig-fn args)))
 
   (defvar project-current-cache nil)
   (defun memoize-project-current (orig &optional prompt directory)
