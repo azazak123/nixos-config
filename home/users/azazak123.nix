@@ -113,6 +113,7 @@
           spotify
           spotube
           mpv
+          plezy
 
           # Games
           dolphin-emu
