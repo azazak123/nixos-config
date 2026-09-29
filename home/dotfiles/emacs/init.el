@@ -86,7 +86,14 @@
   (setq interprogram-cut-function 'wl-copy)
   (setq interprogram-paste-function 'wl-paste))
 
-(dolist (dir '("/run/current-system/sw/bin" "/run/wrappers/bin"))
+;; Add Nix to PATH and exec-path. The GUI daemon does not inherit a login
+;; shell PATH, so list every profile dir explicitly; otherwise subprocesses
+;; (vc-jj, majutsu, …) fail with "Searching for program: No such file…".
+(dolist (dir (list (expand-file-name "~/.nix-profile/bin")
+                   (format "/etc/profiles/per-user/%s/bin" (user-login-name))
+                   "/nix/var/nix/profiles/default/bin"
+                   "/run/current-system/sw/bin"
+                   "/run/wrappers/bin"))
   (when (file-directory-p dir)
     (add-to-list 'exec-path dir)
     (unless (string-match-p (regexp-quote dir) (or (getenv "PATH") ""))
@@ -234,6 +241,14 @@ If the new path's directories does not exist, create them."
   (setq doom-themes-enable-bold t 
         doom-themes-enable-italic t)
   (load-theme 'doom-palenight t)
+
+  ;; doom-palenight (Jan 2026) + Emacs 31: gnus-group-news-low-empty inherits
+  ;; gnus-group-news-low while the 31 defface points back, so creating any GUI
+  ;; frame dies with "inheritance cycle". Pin both at user level (wins over
+  ;; the theme on every display, survives theme reloads).
+  (custom-set-faces
+   '(gnus-group-news-low-empty ((t (:inherit unspecified :weight normal))))
+   '(gnus-group-news-low ((t (:inherit gnus-group-mail-1 :weight bold)))))
 
   (add-hook 'after-make-frame-functions
             (lambda (frame)

@@ -161,9 +161,10 @@
   :config
   (corfu-popupinfo-mode))
 
-;; Make corfu popup come up in terminal overlay
+;; Make corfu popup come up in terminal overlay (unneeded on Emacs 31+,
+;; where corfu handles terminals itself)
 (use-package corfu-terminal
-  :if (not (display-graphic-p))
+  :if (and (not (display-graphic-p)) (version< emacs-version "31"))
   :ensure t
   :config
   (corfu-terminal-mode))
@@ -382,7 +383,7 @@
 (defun memoize-remote (key cache orig-fn &rest args)
   "Memoize a value if the key is a remote path."
   (if (and key (file-remote-p key))
-      (if-let ((current (assoc key (symbol-value cache))))
+      (if-let* ((current (assoc key (symbol-value cache))))
           (cdr current)
         (let ((current (apply orig-fn args)))
           (set cache (cons (cons key current) (symbol-value cache)))

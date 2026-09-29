@@ -6,6 +6,8 @@
 
 (setq byte-compile-warnings '(not obsolete))
 (setq warning-suppress-log-types '((comp) (bytecomp)))
+;; Silence benign async native-compiler notes from third-party packages
+(setq warning-suppress-types '((native-compiler)))
 (setq native-comp-async-report-warnings-errors 'silent)
 
 ;; Performance optimizations
