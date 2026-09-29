@@ -48,7 +48,6 @@
     floorp = {
       url = "github:Floorp-Projects/Floorp-Nix";
     };
-
   };
 
   outputs =
