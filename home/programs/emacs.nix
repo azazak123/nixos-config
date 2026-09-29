@@ -1,5 +1,9 @@
-{ pkgs, currentSystem, ... }:
+{ pkgs, lib, config, currentSystem, ... }:
 
+let
+  isDarwin = currentSystem == "aarch64-darwin";
+  emacsPkg = config.services.emacs.package;
+in
 {
 
   services.emacs = {
@@ -54,6 +58,45 @@
     "emacs/init.el".source = ../dotfiles/emacs/init.el;
     "emacs/early-init.el".source = ../dotfiles/emacs/early-init.el;
     "emacs/modules".source = ../dotfiles/emacs/modules;
+  };
+
+  # Run the daemon from the Cocoa bundle binary, not bin/emacs: without the
+  # .app bundle context NSApp never initialises as a GUI app, so
+  # `emacsclient -c` cannot create frames.
+  launchd.agents.emacs.config.ProgramArguments = lib.mkIf isDarwin (lib.mkForce [
+    "${config.services.emacs.package}/Applications/Emacs.app/Contents/MacOS/Emacs"
+    "--fg-daemon"
+  ]);
+
+  # Spotlight entry: nix CLI tools are invisible to Spotlight (it only
+  # indexes .app bundles), and upstream `services.emacs.client` only emits
+  # a Linux .desktop file. A shell-script bundle is enough for launching;
+  # (AppleScript would additionally be needed for Finder "Open With".)
+  home.file = lib.mkIf isDarwin {
+    "Applications/EmacsClient.app/Contents/Info.plist".text = ''
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+      <plist version="1.0">
+      <dict>
+        <key>CFBundleExecutable</key><string>EmacsClient</string>
+        <key>CFBundleIdentifier</key><string>org.nix-community.home.emacsclient</string>
+        <key>CFBundleName</key><string>EmacsClient</string>
+        <key>CFBundlePackageType</key><string>APPL</string>
+        <key>CFBundleShortVersionString</key><string>1.0</string>
+        <key>CFBundleIconFile</key><string>EmacsClient</string>
+      </dict>
+      </plist>
+    '';
+    "Applications/EmacsClient.app/Contents/MacOS/EmacsClient" = {
+      executable = true;
+      text = ''
+        #!/bin/sh
+        # tip: change following line as you need
+        exec ${emacsPkg}/bin/emacsclient --alternate-editor= --create-frame "$@" &>/dev/null 2>&1 &
+      '';
+    };
+    "Applications/EmacsClient.app/Contents/Resources/EmacsClient.icns".source =
+      "${config.services.emacs.package}/Applications/Emacs.app/Contents/Resources/Emacs.icns";
   };
 
   # programs.doom-emacs = {
