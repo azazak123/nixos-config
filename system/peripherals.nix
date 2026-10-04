@@ -7,6 +7,26 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+    extraConfig.pipewire."99-sunshine" = {
+    "context.modules" = [
+      {
+        name = "libpipewire-module-loopback";
+        args = {
+          "node.description" = "Sunshine_Audio";
+          "capture.props" = {
+            "node.name" = "Sunshine_Sink";
+            "media.class" = "Audio/Sink";
+            "audio.position" = [ "FL" "FR" ];
+          };
+          "playback.props" = {
+            "node.name" = "Sunshine_Loopback";
+            "audio.position" = [ "FL" "FR" ];
+            # "target.object" is intentionally omitted — audio routes to the default output automatically
+          };
+        };
+      }
+    ];
+  };
   };
   security.rtkit.enable = true;
 
