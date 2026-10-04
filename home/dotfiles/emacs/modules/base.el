@@ -306,20 +306,30 @@
                   (tab-mark     ?\t    [?→ ?\t] [?\\ ?\t])))
 
   :config
+  (require 'color)
   (defun my/update-whitespace-faces ()
-    (let* ((bg-color (or (face-background 'default nil t) "#292d3e"))
-           (is-dark  (eq (frame-parameter nil 'background-mode) 'dark))
-           (ws-color (if is-dark
-                         (color-lighten-name bg-color 50)
-                       (color-darken-name bg-color 50))))
-      (custom-set-faces
-       `(whitespace-space     ((t (:foreground ,ws-color))))
-       `(whitespace-tab       ((t (:foreground ,ws-color))))
-       '(whitespace-trailing         ((t (:inherit error :underline nil))))
-       '(whitespace-space-before-tab ((t (:inherit warning))))
-       '(whitespace-empty            ((t (:inherit warning :underline t)))))))
+    (condition-case err
+        (let* ((raw-bg (face-background 'default nil t))
+               (bg-color (if (and raw-bg (color-defined-p raw-bg))
+                             raw-bg
+                           "#292d3e"))
+               (is-dark (eq (frame-parameter nil 'background-mode) 'dark))
+               (ws-color (condition-case nil
+                             (if is-dark
+                                 (color-lighten-name bg-color 50)
+                               (color-darken-name bg-color 50))
+                           (error bg-color))))
+          (custom-set-faces
+           `(whitespace-space     ((t (:foreground ,ws-color))))
+           `(whitespace-tab       ((t (:foreground ,ws-color))))
+           '(whitespace-trailing         ((t (:inherit error :underline nil))))
+           '(whitespace-space-before-tab ((t (:inherit warning))))
+           '(whitespace-empty            ((t (:inherit warning :underline t))))))
+      (error (message "my/update-whitespace-faces ignored: %S" err))))
 
-  (add-hook 'after-load-theme-hook #'my/update-whitespace-faces)
+  (advice-add 'load-theme :after (lambda (&rest _) (my/update-whitespace-faces)))
+  (advice-add 'enable-theme :after (lambda (&rest _) (my/update-whitespace-faces)))
+  (add-hook 'after-make-frame-functions (lambda (_) (my/update-whitespace-faces)))
   (my/update-whitespace-faces))
 
 ;; Kill ring and clipboard behavior
