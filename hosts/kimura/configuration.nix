@@ -142,10 +142,17 @@
 
     onActivation = {
       cleanup = "zap";
+      autoUpdate = true;
+      upgrade = true;
     };
 
     # Third-party Homebrew taps (formulae)
     taps = [
+  {
+    name =  "danieldaeschle/rusty-teams";
+    clone_target = "https://github.com/danieldaeschle/rusty-teams";
+    force_auto_update = true;
+  }
     ];
 
     # GUI apps requiring deep system access
@@ -154,6 +161,9 @@
       "steam"
       "heroic"
       "openmtp"
+      "onlyoffice"
+      "google-chrome"
+      "danieldaeschle/rusty-teams/rusty-teams"
     ];
   };
 
