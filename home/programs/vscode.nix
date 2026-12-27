@@ -90,10 +90,11 @@ in
 
         python-extensions = get-extensions {
           extensions = [
-            "ms-python.python"
             "ms-python.vscode-pylance"
+          ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            "ms-python.python"
           ];
-          exceptions = [ "ms-python.python" ]; 
+          exceptions = [ "ms-python.python" ];
         };
 
         other-languages-extensions = get-extensions {
@@ -128,11 +129,12 @@ in
             "ms-vscode.hexeditor"
             "grapecity.gc-excelviewer"
             "editorconfig.editorconfig"
-            "vadimcn.vscode-lldb"
             "cschlosser.doxdocgen"
             "visualstudioexptteam.intellicode-api-usage-examples"
             "visualstudioexptteam.vscodeintellicode"
             "codeium.codeium"
+          ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            "vadimcn.vscode-lldb"
           ];
         };
       in
