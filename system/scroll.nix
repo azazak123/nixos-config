@@ -3,7 +3,7 @@
 {
   programs.scroll = {
     enable = true;
-    package = inputs.scroll.packages.${pkgs.stdenv.hostPlatform.system}.scroll-git;
+    package = inputs.scroll.packages.${pkgs.stdenv.hostPlatform.system}.scroll-stable;
 
     extraSessionCommands = ''
       export QT_QPA_PLATFORM="wayland;xcb"
