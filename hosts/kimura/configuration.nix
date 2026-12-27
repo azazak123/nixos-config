@@ -163,6 +163,7 @@
       "openmtp"
       "onlyoffice"
       "google-chrome"
+      "floorp"
       "danieldaeschle/rusty-teams/rusty-teams"
     ];
   };

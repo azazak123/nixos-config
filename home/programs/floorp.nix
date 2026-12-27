@@ -1,11 +1,23 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 
+let
+  system = pkgs.stdenv.hostPlatform.system;
+  isLinux = pkgs.stdenv.isLinux;
+in
 {
   stylix.targets.floorp.profileNames = [ "azazak123" ];
 
   programs.floorp = {
     enable = true;
-    package = inputs.floorp.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package =
+      if isLinux
+      then
+        (
+          if builtins.hasAttr system inputs.floorp.packages
+          then inputs.floorp.packages.${system}.default
+          else pkgs.floorp
+        )
+      else null;
     profiles.azazak123 = {
       isDefault = true;
       settings = {
