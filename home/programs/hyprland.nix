@@ -1,5 +1,5 @@
 # TODO: Migrate to Sway
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   myLayout = "colemak";
@@ -11,6 +11,10 @@ let
   };
 in
 {
+  # Wallpaper is handled by swaybg/scroll config; hyprpaper fails on this host
+  # (GBM/EGL allocator error) and should not start in non-Hyprland sessions.
+  services.hyprpaper.enable = lib.mkForce false;
+
   wayland.windowManager.hyprland = {
     enable = true;
     package = pkgs.hyprland;

@@ -2,10 +2,11 @@
 
 {
   home.packages = [ pkgs-unstable.hyprland-per-window-layout ];
-  
+
   systemd.user.services.hyprland-per-window-layout = {
     Unit = {
       Description = "hyprland-per-window-layout";
+      ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
       WantedBy = [ "graphical-session.target" ];
       Wants = [ "graphical-session.target" ];
       After = [ "graphical-session.target" ];
