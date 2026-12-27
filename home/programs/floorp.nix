@@ -1,10 +1,11 @@
-{ ... }:
+{ pkgs, inputs, ... }:
 
 {
   stylix.targets.floorp.profileNames = [ "azazak123" ];
 
   programs.floorp = {
     enable = true;
+    package = inputs.floorp.packages.${pkgs.stdenv.hostPlatform.system}.default;
     profiles.azazak123 = {
       isDefault = true;
       settings = {

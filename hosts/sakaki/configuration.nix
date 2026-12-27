@@ -71,16 +71,6 @@
   # Power button handled by logind, not Jovian's powerbuttond
   services.logind.settings.Login.HandlePowerKey = lib.mkOverride 90 "suspend";
 
-  jovian = {
-    steam = {
-      enable = true;
-      user = "azazak123";
-    };
-    hardware.has.amd.gpu = true;
-
-    steamos.useSteamOSConfig = false;
-  };
-
   networking.networkmanager.unmanaged = [
     "ap0"
     "wlp19s0f4u1i2"

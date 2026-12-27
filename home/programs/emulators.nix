@@ -13,7 +13,7 @@ in
 
     flycast
 
-    simple64
+    rmg
 
     pcsx2
 
@@ -100,10 +100,10 @@ in
     # N64 — simple64
     {
       parserType = "Glob";
-      configTitle = "N64 - simple64";
+      configTitle = "N64 - rmg";
       steamDirectory = "~/.steam/steam";
       romDirectory = "/mnt/tank/games/Consoles/n64";
-      executablePath = "simple64";
+      executablePath = "rmg";
       executableArgs = "\"%ROM%\"";
       startInDirectory = "";
       titleModifier = "\${f0}";

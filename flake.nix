@@ -3,12 +3,12 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Home manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,7 +23,7 @@
 
     madness.url = "github:antithesishq/madness";
 
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
 
     scroll = {
       url = "github:Diax170/scroll-flake";
@@ -34,12 +34,8 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-    jovian = {
-      url = "github:Jovian-Experiments/Jovian-NixOS";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     rtl8851bu = {
       url = "github:fofajardo/rtl8851bu/b50a91d7567af7184d762a87f3f4f9d7aa79a545";
       flake = false;
@@ -47,6 +43,10 @@
     duckstation = {
       url = "https://github.com/stenzek/duckstation/releases/download/latest/DuckStation-x64.AppImage";
       flake = false;
+    };
+
+    floorp = {
+      url = "github:Floorp-Projects/Floorp-Nix";
     };
 
   };
@@ -67,6 +67,7 @@
       jovian,
       rtl8851bu,
       duckstation,
+      floorp,
     }@inputs:
 
     let
@@ -134,7 +135,6 @@
           madness.nixosModules.madness
           stylix.nixosModules.stylix
           scroll.nixosModules.default
-          jovian.nixosModules.default
         ];
       };
 
