@@ -34,6 +34,7 @@
     efiSupport = true;
     useOSProber = true;
   };
+  boot.loader.efi.canTouchEfiVariables = true;
   boot.zfs.forceImportRoot = false;
 
   boot.kernelParams = [ "zfs.zfs_arc_max=8589934592" ];
