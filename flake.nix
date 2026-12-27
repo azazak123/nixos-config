@@ -63,7 +63,6 @@
       scroll,
       sops-nix,
       nix-darwin,
-      jovian,
       rtl8851bu,
       duckstation,
       floorp,
