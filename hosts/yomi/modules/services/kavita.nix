@@ -2,6 +2,6 @@
 {
   services.kavita = {
     enable = true;
-    tokenKeyFile = config.sops.secrets."kavita/token".path;
+    settings.TokenKey = config.sops.secrets."kavita/token".path;
   };
 }
