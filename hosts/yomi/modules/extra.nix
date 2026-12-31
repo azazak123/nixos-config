@@ -18,6 +18,23 @@
         owner = "firefly-iii";
         mode = "0400";
       };
+      "romm/igdb-client-id" = { };
+      "romm/igdb-client-secret" = { };
+      "romm/retroachievements-username" = { };
+      "romm/retroachievements-api-key" = { };
+      "romm/steamgriddb-api-key" = { };
+    };
+    templates = {
+      "romm.env" = {
+        owner = "romm";
+        content = ''
+          IGDB_CLIENT_ID=${config.sops.placeholder."romm/igdb-client-id"}
+          IGDB_CLIENT_SECRET=${config.sops.placeholder."romm/igdb-client-secret"}
+          RETROACHIEVEMENTS_USERNAME=${config.sops.placeholder."romm/retroachievements-username"}
+          RETROACHIEVEMENTS_API_KEY=${config.sops.placeholder."romm/retroachievements-api-key"}
+          STEAMGRIDDB_API_KEY=${config.sops.placeholder."romm/steamgriddb-api-key"}
+        '';
+      };
     };
   };
 
@@ -45,6 +62,8 @@
     "d /mnt/mediatank/data/media/arr/shows 0775 sonarr multimedia - -"
     "d /mnt/mediatank/data/media/arr/movies 0775 radarr multimedia - -"
     "d /mnt/mediatank/data/books 0777 nobody nogroup -"
+    "d /mnt/mediatank/data/romm 0755 root root -"
+    "d /mnt/mediatank/data/romm/library 0777 root root -"
     "d /home/azazak123/containers/wishlist/uploads 0775 root - - -"
     "d /home/azazak123/containers/wishlist/data 0775 root - - -"
     "d /var/lib/moonraker 0775 moonraker moonraker - -"

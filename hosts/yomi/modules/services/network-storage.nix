@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   services.ddclient = {
     enable = true;
@@ -40,6 +45,15 @@
         writable = "true";
         browseable = "yes";
         "guest ok" = "yes";
+      };
+      romm = {
+        path = "/mnt/mediatank/data/romm/library";
+        writable = "true";
+        browseable = "yes";
+        "guest ok" = "yes";
+        # RomM service manages this tree as user romm; force guests to the
+        # same user so service-created dirs stay writable over SMB.
+        "force user" = "romm";
       };
     };
   };

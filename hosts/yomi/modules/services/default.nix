@@ -10,5 +10,6 @@
     ./acme.nix
     ./kavita.nix
     ./firefly-iii.nix
+    ./romm.nix
   ];
 }
