@@ -7,7 +7,8 @@
       domain = "*.azazak123.dedyn.io";
       extraDomainNames = [ "azazak123.dedyn.io" ];
       dnsProvider = "desec";
-      dnsPropagationCheck = true;
+      dnsAuthoritativePropagationCheck = true;
+      dnsRecursivePropagationCheck = true;
       environmentFile = "/etc/nixos/secrets/acme-desec-env";
       group = "nginx";
     };
