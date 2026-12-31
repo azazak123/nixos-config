@@ -28,6 +28,9 @@
     settings = {
       octoprint_compat = { };
       history = { };
+      file_manager = {
+        enable_object_processing = true;
+      };
       authorization = {
         force_logins = true;
         cors_domains = [
